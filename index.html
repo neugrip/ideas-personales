@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="Un espacio sencillo y privado para guardar ideas y darles seguimiento.">
+    <title>Ideas personales</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#inicio" aria-label="Ideas personales, inicio">
+          <span class="mark" aria-hidden="true">✳</span>
+          <span>un espacio propio</span>
+        </a>
+        <span class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span>Guardado en este dispositivo</span>
+      </header>
+
+      <section class="hero" id="inicio" aria-labelledby="page-title">
+        <p class="eyebrow">Captura. Ordena. Haz que pase.</p>
+        <h1 id="page-title">Las ideas también<br><em>necesitan espacio.</em></h1>
+        <p class="intro">Guarda eso que no quieres olvidar. Ya decidirás después qué hacer con ello.</p>
+      </section>
+
+      <section class="composer panel" aria-labelledby="composer-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Una nota rápida</p>
+            <h2 id="composer-title">¿Qué tienes en mente?</h2>
+          </div>
+          <span class="sparkle" aria-hidden="true">✳</span>
+        </div>
+        <form id="idea-form">
+          <label class="sr-only" for="idea-title">Título de la idea</label>
+          <input id="idea-title" name="title" maxlength="90" placeholder="Dale un título a tu idea…" required>
+          <label class="sr-only" for="idea-note">Descripción opcional</label>
+          <textarea id="idea-note" name="note" rows="2" maxlength="500" placeholder="Un poco más de contexto, si quieres…"></textarea>
+          <div class="form-footer">
+            <label class="select-wrap" for="idea-category">
+              <span class="sr-only">Categoría</span>
+              <select id="idea-category" name="category">
+                <option>Personal</option>
+                <option>Trabajo</option>
+                <option>Aprender</option>
+                <option>Otro</option>
+              </select>
+            </label>
+            <button class="button button-primary" type="submit"><span aria-hidden="true">＋</span> Guardar idea</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="ideas-section" aria-labelledby="ideas-title">
+        <div class="list-heading">
+          <div>
+            <p class="eyebrow">Tu colección</p>
+            <h2 id="ideas-title">Ideas guardadas <span id="idea-count" class="count">0</span></h2>
+          </div>
+          <label class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="sr-only">Buscar ideas</span>
+            <input id="idea-search" type="search" placeholder="Buscar…" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtrar ideas por estado">
+          <button class="filter-button is-active" type="button" data-filter="Todas" aria-pressed="true">Todas</button>
+          <button class="filter-button" type="button" data-filter="Por explorar" aria-pressed="false">Por explorar</button>
+          <button class="filter-button" type="button" data-filter="En marcha" aria-pressed="false">En marcha</button>
+          <button class="filter-button" type="button" data-filter="Hecha" aria-pressed="false">Hechas</button>
+        </div>
+
+        <div id="idea-list" class="idea-list" aria-live="polite"></div>
+        <p id="empty-state" class="empty-state">
+          <span class="empty-star" aria-hidden="true">✳</span>
+          <strong>Aún no hay ideas guardadas.</strong>
+          <span>Empieza con una pequeña. Lo importante es sacarla de tu cabeza.</span>
+        </p>
+        <p id="no-results" class="empty-state is-hidden">No encontramos ideas con esos filtros.</p>
+      </section>
+
+      <footer class="footer-note"><span>Hecho para pensar con calma.</span><span id="storage-status">Tus ideas viven aquí, en tu navegador.</span></footer>
+    </main>
+
+    <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-title">
+      <form id="edit-form" method="dialog">
+        <div class="section-heading">
+          <div><p class="eyebrow">Editar nota</p><h2 id="edit-title">Tu idea</h2></div>
+          <button class="icon-button close-button" type="button" aria-label="Cerrar">×</button>
+        </div>
+        <input id="edit-id" name="id" type="hidden">
+        <label for="edit-idea-title">Título</label>
+        <input id="edit-idea-title" name="title" maxlength="90" required>
+        <label for="edit-idea-note">Descripción</label>
+        <textarea id="edit-idea-note" name="note" rows="4" maxlength="500"></textarea>
+        <label for="edit-category">Categoría</label>
+        <select id="edit-category" name="category">
+          <option>Personal</option><option>Trabajo</option><option>Aprender</option><option>Otro</option>
+        </select>
+        <label for="edit-status">Estado</label>
+        <select id="edit-status" name="status">
+          <option>Por explorar</option><option>En marcha</option><option>Hecha</option>
+        </select>
+        <div class="dialog-actions">
+          <button class="button button-quiet" type="button" id="delete-idea">Eliminar</button>
+          <button class="button button-primary" type="submit">Guardar cambios</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
