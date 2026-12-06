@@ -4,19 +4,46 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f4ef">
-    <meta name="description" content="Un espacio sencillo y privado para guardar ideas y darles seguimiento.">
+    <meta name="description" content="Un espacio sencillo para guardar ideas cifradas y darles seguimiento.">
     <title>Ideas personales</title>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body>
-    <main class="app-shell">
+    <main class="lock-screen" id="lock-screen" aria-labelledby="lock-title">
+      <section class="lock-card">
+      <div class="wordmark lock-wordmark" aria-label="Ideas personales">
+          <span class="mark" aria-hidden="true">✳</span>
+          <span>un espacio propio</span>
+      </div>
+        <p class="eyebrow">Privado por diseño</p>
+        <h1 id="lock-title">Crea tu contraseña.</h1>
+        <p id="lock-intro" class="lock-intro">Elige una contraseña maestra para cifrar tus ideas en este dispositivo.</p>
+        <form id="unlock-form">
+          <label for="master-password">Contraseña maestra</label>
+          <input id="master-password" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+          <div id="confirm-field">
+            <label for="confirm-password">Confirma la contraseña</label>
+            <input id="confirm-password" name="confirmPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+          </div>
+          <p class="lock-help">Usa una frase larga que puedas recordar. No hay forma de recuperar tus ideas si pierdes esta contraseña.</p>
+          <p id="lock-error" class="lock-error" role="alert" aria-live="polite" hidden></p>
+          <button id="unlock-button" class="button button-primary lock-submit" type="submit">Crear contraseña y abrir</button>
+        </form>
+        <p class="lock-footnote">Tus ideas se cifran aquí mismo. No se envían a ningún servidor.</p>
+      </section>
+    </main>
+
+    <main class="app-shell" id="app-shell" hidden>
       <header class="topbar">
         <a class="wordmark" href="#inicio" aria-label="Ideas personales, inicio">
           <span class="mark" aria-hidden="true">✳</span>
           <span>un espacio propio</span>
         </a>
-        <span class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span>Guardado en este dispositivo</span>
+        <div class="topbar-actions">
+          <span class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span>Cifrado en este dispositivo</span>
+          <button id="lock-button" class="lock-button" type="button">Bloquear</button>
+        </div>
       </header>
 
       <section class="hero" id="inicio" aria-labelledby="page-title">
@@ -82,7 +109,7 @@
         <p id="no-results" class="empty-state is-hidden">No encontramos ideas con esos filtros.</p>
       </section>
 
-      <footer class="footer-note"><span>Hecho para pensar con calma.</span><span id="storage-status">Tus ideas viven aquí, en tu navegador.</span></footer>
+      <footer class="footer-note"><span>Hecho para pensar con calma.</span><span id="storage-status">Tus ideas están cifradas en este navegador.</span></footer>
     </main>
 
     <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-title">
