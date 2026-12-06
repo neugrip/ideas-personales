@@ -32,3 +32,7 @@ Si una versión anterior guardó ideas sin cifrar, la primera configuración las
 ## Tecnología
 
 HTML, CSS y JavaScript sin dependencias externas. El cifrado usa la Web Crypto API del navegador y requiere un contexto seguro, como HTTPS o localhost.
+
+## Licencia
+
+Este proyecto se distribuye bajo la licencia MIT. Consulta el archivo `LICENSE` para ver sus términos.
