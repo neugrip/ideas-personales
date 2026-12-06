@@ -4,19 +4,24 @@ Una pequeña app para capturar ideas, añadirles una categoría y darles seguimi
 
 ## Empezar
 
-Abre `index.html` en un navegador. No requiere instalar dependencias ni configurar un servidor.
+Sirve esta carpeta desde `localhost` y abre la dirección que indique el servidor. Por ejemplo, con Python instalado puedes ejecutar `python3 -m http.server 8000` y visitar `http://localhost:8000`. No requiere instalar dependencias ni compilar archivos.
 
 ## Qué incluye
 
 - Crear, editar y borrar ideas.
 - Categorías y estados para ordenar lo que tienes en mente.
 - Búsqueda rápida por título, descripción o categoría.
-- Guardado automático en el almacenamiento local del navegador.
+- Cifrado automático de las ideas en el almacenamiento local del navegador.
+- Bloqueo manual para ocultar las ideas al terminar.
 - Diseño adaptable para móvil y escritorio.
 
 ## Privacidad
 
-Las ideas se guardan en el navegador del dispositivo donde se usa la app. No se envían a un servidor. Si borras los datos del navegador, también borrarás las ideas guardadas. El almacenamiento local no está cifrado por esta app; evita guardar información sensible.
+Las ideas se cifran en el navegador con AES-GCM de 256 bits. La contraseña maestra deriva la clave con PBKDF2-HMAC-SHA-256 y una sal aleatoria. La contraseña y la clave no se guardan; la clave permanece en memoria mientras la app está abierta y desbloqueada.
+
+Las ideas no se envían a un servidor ni se sincronizan entre dispositivos. Si olvidas la contraseña maestra, no se pueden recuperar. Si borras los datos del navegador, también borrarás la colección cifrada. Bloquea la app cuando termines; mientras está desbloqueada, alguien con acceso a esa sesión del navegador puede ver las ideas. El cifrado no protege contra un dispositivo comprometido ni contra código malicioso que se ejecute en la página.
+
+Si una versión anterior guardó ideas sin cifrar, la primera configuración las cifra y borra esa copia anterior.
 
 ## Próximos pasos posibles
 
@@ -26,4 +31,4 @@ Las ideas se guardan en el navegador del dispositivo donde se usa la app. No se 
 
 ## Tecnología
 
-HTML, CSS y JavaScript sin dependencias externas.
+HTML, CSS y JavaScript sin dependencias externas. El cifrado usa la Web Crypto API del navegador y requiere un contexto seguro, como HTTPS o localhost.
