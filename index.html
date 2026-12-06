@@ -26,7 +26,7 @@
             <label for="confirm-password">Confirma la contraseña</label>
             <input id="confirm-password" name="confirmPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
           </div>
-          <p class="lock-help">Usa una frase larga que puedas recordar. No hay forma de recuperar tus ideas si pierdes esta contraseña.</p>
+          <p class="lock-help">Usa una frase larga que puedas recordar; idealmente, de 16 caracteres o más. No hay forma de recuperar tus ideas si pierdes esta contraseña.</p>
           <p id="lock-error" class="lock-error" role="alert" aria-live="polite" hidden></p>
           <button id="unlock-button" class="button button-primary lock-submit" type="submit">Crear contraseña y abrir</button>
         </form>
@@ -41,7 +41,7 @@
           <span>un espacio propio</span>
         </a>
         <div class="topbar-actions">
-          <span class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span>Cifrado en este dispositivo</span>
+          <span class="privacy-note" title="Tus ideas se cifran en este dispositivo"><span class="privacy-dot" aria-hidden="true"></span>Cifrado local</span>
           <button id="lock-button" class="lock-button" type="button">Bloquear</button>
         </div>
       </header>
