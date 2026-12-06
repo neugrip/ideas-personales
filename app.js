@@ -38,6 +38,7 @@ let activeSalt = null;
 let activeIterations = PBKDF2_ITERATIONS;
 let vaultExists = false;
 let cryptoAvailable = false;
+let saveQueue = Promise.resolve();
 
 function setLockError(message) {
   lockError.textContent = message;
@@ -196,17 +197,23 @@ async function createVault(password) {
   return { key, salt, iterations: PBKDF2_ITERATIONS, ideas: savedIdeas };
 }
 
-async function saveIdeas() {
-  if (!activeKey) return false;
-  try {
-    const encrypted = await encryptIdeas(ideas, activeKey, activeSalt, activeIterations);
+function saveIdeas() {
+  if (!activeKey) return Promise.resolve(false);
+  const snapshot = ideas.map((idea) => ({ ...idea }));
+  const key = activeKey;
+  const salt = activeSalt;
+  const iterations = activeIterations;
+  const operation = saveQueue.then(async () => {
+    const encrypted = await encryptIdeas(snapshot, key, salt, iterations);
     localStorage.setItem(STORAGE_KEY, encrypted);
     storageStatus.textContent = 'Tus ideas están cifradas y guardadas en este navegador.';
     return true;
-  } catch {
+  }).catch(() => {
     storageStatus.textContent = 'No se pudo guardar el cifrado. Mantén esta página abierta para conservar tus cambios.';
     return false;
-  }
+  });
+  saveQueue = operation.then(() => undefined);
+  return operation;
 }
 
 function makeElement(tag, className, text) {
